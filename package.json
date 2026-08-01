@@ -19,16 +19,16 @@
     "url": "git+https://github.com/tettekete/yamakawa.git"
   },
   "scripts": {
-    "build": "tsc -p tsconfig.json",
+    "build": "node build.mjs",
     "typecheck": "tsc -p tsconfig.json --noEmit",
     "test": "vitest run",
     "lint": "eslint .",
     "prepack": "npm run build"
   },
-  "dependencies": {},
   "devDependencies": {
     "@eslint/js": "^9.31.0",
     "@types/node": "^22.13.14",
+    "esbuild": "^0.28.1",
     "eslint": "^9.31.0",
     "typescript": "^5.8.3",
     "typescript-eslint": "^8.37.0",
