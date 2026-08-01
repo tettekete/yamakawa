@@ -13,8 +13,9 @@ npm install -g yamakawa
 ## Encrypt And Decrypt
 
 ```bash
-pbpaste | yamakawa > encrypted.txt
-yamakawa -d encrypted.txt > decrypted.txt
+printf 'hello' | yamakawa > encrypted.txt
+yamakawa -d encrypted.txt
+cat encrypted.txt   # hello
 ```
 
 ```bash
