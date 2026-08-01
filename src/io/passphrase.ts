@@ -1,7 +1,12 @@
-import { createReadStream, createWriteStream, openSync } from "node:fs";
+import { openSync } from "node:fs";
 import { readFile } from "node:fs/promises";
 import { stdin, stderr, env } from "node:process";
-import type { ReadStream, WriteStream } from "node:tty";
+import {
+  ReadStream as TtyReadStream,
+  WriteStream as TtyWriteStream,
+  type ReadStream,
+  type WriteStream
+} from "node:tty";
 import { CLI_PASSPHRASE_WARNING } from "../constants.js";
 import { ErrorCode } from "../errors/error-codes.js";
 import { YamakawaError } from "../errors/yamakawa-error.js";
@@ -35,8 +40,8 @@ function openTty(): { input: ReadStream; output: WriteStream; close: () => void 
   try {
     const inputFd = openSync(inputPath, "r");
     const outputFd = openSync(outputPath, "w");
-    const input = createReadStream("", { fd: inputFd, autoClose: true }) as unknown as ReadStream;
-    const output = createWriteStream("", { fd: outputFd, autoClose: true }) as unknown as WriteStream;
+    const input = new TtyReadStream(inputFd);
+    const output = new TtyWriteStream(outputFd);
     return {
       input,
       output,
