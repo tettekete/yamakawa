@@ -4,7 +4,7 @@
   "description": "Tiny CLI for passphrase-based text and byte encryption.",
   "type": "module",
   "bin": {
-    "yamakawa": "./dist/cli.js"
+    "yamakawa": "dist/cli.js"
   },
   "files": [
     "dist",
@@ -14,6 +14,7 @@
   "engines": {
     "node": ">=22"
   },
+  "author": "tettekete",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/tettekete/yamakawa.git"
